@@ -1,0 +1,60 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { z } from "zod";
+import { Search } from "lucide-react";
+import { filterProjects, projectCategories, projects } from "@/data/projects";
+import { pageHead } from "@/data/site";
+import { ContactCTA, PageHero, Section } from "@/components/site/Layout";
+import { ProjectCard } from "@/components/site/ProjectBits";
+import { cn } from "@/lib/utils";
+
+const searchSchema = z.object({
+  category: fallback(z.string().optional(), undefined),
+  q: fallback(z.string().optional(), undefined),
+});
+
+export const Route = createFileRoute("/projects/")({
+  validateSearch: zodValidator(searchSchema),
+  head: () => pageHead("Projects", "CRM, monday.com, Airtable, Notion, n8n automation, GoHighLevel and AI content projects by Adedoyin Juwon."),
+  component: Projects,
+});
+
+function Projects() {
+  const { category, q } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const active = projectCategories.find((c) => c === category);
+  const list = filterProjects(projects, active, q);
+  return (
+    <>
+      <PageHero eyebrow="Projects" title="Systems, automations and content I've built" intro="Each project is labelled honestly as client work, a demonstration, a personal project, a learning project, practical builds or an AI sample." />
+      <Section className="pt-8 md:pt-10">
+        <div className="flex flex-col gap-5">
+          <label className="relative block max-w-md">
+            <span className="sr-only">Search projects</span>
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <input type="search" value={q ?? ""} placeholder="Search by title, tool or feature"
+              onChange={(e) => navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined }), replace: true })}
+              className="w-full rounded-full border border-input bg-card py-2.5 pl-10 pr-4 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-hidden" />
+          </label>
+          <div className="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter by category">
+            {[undefined, ...projectCategories].map((c) => (
+              <Link key={c ?? "all"} to="." search={(prev) => ({ ...prev, category: c })} aria-pressed={active === c}
+                className={cn("shrink-0 rounded-full border px-4 py-2 text-sm transition", active === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
+                {c ?? "All"}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">{list.length} project{list.length === 1 ? "" : "s"}</p>
+        {list.length ? (
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
+        ) : (
+          <div className="mt-6 rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
+            No projects match. <Link to="." search={{}} className="text-primary">Clear filters</Link>
+          </div>
+        )}
+      </Section>
+      <ContactCTA />
+    </>
+  );
+}
