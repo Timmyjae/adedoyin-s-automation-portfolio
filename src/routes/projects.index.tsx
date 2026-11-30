@@ -1,6 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
-import { z } from "zod";
 import { Search } from "lucide-react";
 import { filterProjects, projectCategories, projects } from "@/data/projects";
 import { pageHead } from "@/data/site";
@@ -8,13 +6,16 @@ import { ContactCTA, PageHero, Section } from "@/components/site/Layout";
 import { ProjectCard } from "@/components/site/ProjectBits";
 import { cn } from "@/lib/utils";
 
-const searchSchema = z.object({
-  category: fallback(z.string().optional(), undefined),
-  q: fallback(z.string().optional(), undefined),
-});
+
+function readSearch(s: Record<string, unknown>): { category?: string; q?: string } {
+  const out: { category?: string; q?: string } = {};
+  if (typeof s["category"] === "string" && s["category"]) out.category = s["category"] as string;
+  if (typeof s["q"] === "string" && s["q"]) out.q = s["q"] as string;
+  return out;
+}
 
 export const Route = createFileRoute("/projects/")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: readSearch,
   head: () => pageHead("Projects", "CRM, monday.com, Airtable, Notion, n8n automation, GoHighLevel and AI content projects by Adedoyin Juwon."),
   component: Projects,
 });
@@ -33,12 +34,12 @@ function Projects() {
             <span className="sr-only">Search projects</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input type="search" value={q ?? ""} placeholder="Search by title, tool or feature"
-              onChange={(e) => navigate({ to: ".", search: (prev) => ({ ...prev, q: e.target.value || undefined }), replace: true })}
+              onChange={(e) => navigate({ to: ".", search: (prev) => { const n = { ...prev }; delete n.q; return e.target.value ? { ...n, q: e.target.value } : n; }, replace: true })}
               className="w-full rounded-full border border-input bg-card py-2.5 pl-10 pr-4 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-hidden" />
           </label>
           <div className="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter by category">
             {[undefined, ...projectCategories].map((c) => (
-              <Link key={c ?? "all"} to="." search={(prev) => ({ ...prev, category: c })} aria-pressed={active === c}
+              <Link key={c ?? "all"} to="." search={(prev) => { const n = { ...prev }; delete n.category; return c ? { ...n, category: c } : n; }} aria-pressed={active === c}
                 className={cn("shrink-0 rounded-full border px-4 py-2 text-sm transition", active === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
                 {c ?? "All"}
               </Link>

@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { z } from "zod";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { contactProjectTypes } from "@/data/projects";
 import { pageHead } from "@/data/site";
@@ -11,8 +9,14 @@ import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 import { PageHero, Section, SocialLinks } from "@/components/site/Layout";
 
+function readSearch(s: Record<string, unknown>): { type?: string } {
+  const out: { type?: string } = {};
+  if (typeof s["type"] === "string" && s["type"]) out.type = s["type"] as string;
+  return out;
+}
+
 export const Route = createFileRoute("/contact")({
-  validateSearch: zodValidator(z.object({ type: fallback(z.string().optional(), undefined) })),
+  validateSearch: readSearch,
   head: () => pageHead("Contact", "Discuss a CRM, workflow automation or AI project with Adedoyin Juwon."),
   component: Contact,
 });
