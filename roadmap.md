@@ -1,5 +1,6 @@
 # Roadmap
 - [ ] Confirm labels individually: 3 Notion hubs, n8n AI Email & Lead Management (shown as Demonstration until confirmed)
 - [ ] Airtable Operations Systems stays a placeholder until screenshots/walkthroughs arrive
-- [ ] Contact form email delivery (Resend connection)
+- [x] Contact form email delivery (Resend connection)
+- [ ] Verify a sending domain in Resend if alerts must go to any address other than the Resend account owner
 - [ ] Media from owner: portrait, screenshots, Vimeo URL, TikTok/AI content stills

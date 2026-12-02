@@ -15,6 +15,13 @@
       "when": 1796026118799,
       "tag": "0001_tighten_contact_insert_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796204888146,
+      "tag": "0002_contact_company_required_and_notification_status",
+      "breakpoints": true
     }
   ]
 }

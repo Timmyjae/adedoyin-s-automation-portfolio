@@ -17,32 +17,51 @@ export type Database = {
       contact_submissions: {
         Row: {
           budget_range: string | null
+          claim_token_hash: string | null
           company: string | null
           created_at: string
           email: string
           id: string
           message: string
           name: string
+          notification_attempts: number
+          notification_claimed_at: string | null
+          notification_error: string | null
+          notification_status: string
+          notified_at: string | null
           project_type: string
         }
+        ComputedFields: never
         Insert: {
           budget_range?: string | null
+          claim_token_hash?: string | null
           company?: string | null
           created_at?: string
           email: string
           id?: string
           message: string
           name: string
+          notification_attempts?: number
+          notification_claimed_at?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          notified_at?: string | null
           project_type: string
         }
         Update: {
           budget_range?: string | null
+          claim_token_hash?: string | null
           company?: string | null
           created_at?: string
           email?: string
           id?: string
           message?: string
           name?: string
+          notification_attempts?: number
+          notification_claimed_at?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          notified_at?: string | null
           project_type?: string
         }
         Relationships: []
@@ -52,7 +71,33 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_contact_notification: {
+        Args: { p_id: string; p_token: string }
+        Returns: boolean
+      }
+      complete_contact_notification: {
+        Args: {
+          p_error: string
+          p_id: string
+          p_success: boolean
+          p_token: string
+        }
+        Returns: boolean
+      }
+      submit_contact_enquiry: {
+        Args: {
+          p_budget_range: string
+          p_company: string
+          p_email: string
+          p_message: string
+          p_name: string
+          p_project_type: string
+        }
+        Returns: {
+          claim_token: string
+          enquiry_id: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

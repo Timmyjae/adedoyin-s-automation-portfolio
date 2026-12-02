@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Contact form
+- Enquiries are saved only via the `submit_contact_enquiry` database function (direct table inserts are revoked); why: one validated entry point that returns a private one-time token.
+- Owner alerts must go through `claim_contact_notification` / `complete_contact_notification`; why: the atomic claim guarantees at most one alert per enquiry.

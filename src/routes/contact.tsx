@@ -66,7 +66,7 @@ function Contact() {
             <form noValidate onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-border bg-card/50 p-6 md:grid-cols-2 md:p-8">
               <Field id="name" label="Name" error={errors["name"]}><input id="name" name="name" autoComplete="name" maxLength={100} aria-invalid={!!errors["name"]} className={fieldCls} /></Field>
               <Field id="email" label="Email" error={errors["email"]}><input id="email" name="email" type="email" autoComplete="email" maxLength={255} aria-invalid={!!errors["email"]} className={fieldCls} /></Field>
-              <Field id="company" label="Company" error={errors["company"]}><input id="company" name="company" autoComplete="organization" maxLength={150} className={fieldCls} /></Field>
+              <Field id="company" label="Company" error={errors["company"]}><input id="company" name="company" autoComplete="organization" maxLength={150} aria-invalid={!!errors["company"]} className={fieldCls} /></Field>
               <Field id="projectType" label="Project type" error={errors["projectType"]}>
                 <select id="projectType" name="projectType" defaultValue={initialType} aria-invalid={!!errors["projectType"]} className={fieldCls}>
                   <option value="" disabled>Choose one</option>
