@@ -1,0 +1,6 @@
+# Supabase's URL and publishable key are public browser configuration. The same
+# values intentionally appear in Vite's client and SSR/Nitro bundles. Exclude
+# only those public keys from Netlify's value scan; all other variables,
+# including RESEND_API_KEY and CONTACT_TO_EMAIL, remain protected by scanning.
+[build.environment]
+SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY"
