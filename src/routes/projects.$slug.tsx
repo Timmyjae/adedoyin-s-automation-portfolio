@@ -4,6 +4,7 @@ import { getProject, projects } from "@/data/projects";
 import { Section } from "@/components/site/Layout";
 import { ProjectCard, ToolChip, TypeLabel } from "@/components/site/ProjectBits";
 import { MediaPlaceholder, ScreenshotGallery, VimeoEmbed } from "@/components/site/Media";
+import { ProjectWorkflow } from "@/components/site/WorkflowVisual";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -37,17 +38,23 @@ function ProjectPage() {
   const related = projects.filter((o) => o.slug !== p.slug && o.categories.some((c) => p.categories.includes(c))).slice(0, 3);
   return (
     <>
-      <div className="bg-glow">
-        <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 md:pt-16">
-          <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden /> All projects</Link>
-          <div className="mt-6 flex flex-wrap gap-2"><TypeLabel type={p.type} />{p.categories.map((c) => <span key={c} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{c}</span>)}</div>
-          <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">{p.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{p.summary}</p>
-          <div className="mt-6 flex flex-wrap gap-2">{p.tools.map((t) => <ToolChip key={t} name={t} />)}</div>
+      <div className="relative overflow-hidden border-b border-border/70 bg-glow">
+        <div className="pointer-events-none absolute inset-0 workflow-grid opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 md:pb-16 md:pt-16">
+          <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" aria-hidden /> All projects</Link>
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_380px]">
+            <div>
+              <div className="flex flex-wrap gap-2"><TypeLabel type={p.type} />{p.categories.map((c) => <span key={c} className="rounded-full border border-border bg-card/30 px-2.5 py-1 text-xs text-muted-foreground">{c}</span>)}</div>
+              <h1 className="mt-5 max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">{p.title}</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.summary}</p>
+              <div className="mt-6 flex flex-wrap gap-2">{p.tools.map((t) => <ToolChip key={t} name={t} />)}</div>
+            </div>
+            <ProjectWorkflow project={p} className="shadow-glow" />
+          </div>
         </div>
       </div>
 
-      <Section className="pt-6 md:pt-8">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
           <div className="space-y-12">
             <div className="space-y-4">
@@ -55,28 +62,28 @@ function ProjectPage() {
                 : p.media.expectsVideo ? <MediaPlaceholder video label="Walkthrough video coming soon" /> : null}
               <ScreenshotGallery shots={p.media.screenshots} />
             </div>
-            <div><h2 className="text-2xl font-semibold">Purpose</h2><p className="mt-3 text-muted-foreground">{p.purpose}</p></div>
-            <div><h2 className="text-2xl font-semibold">What I built</h2><p className="mt-3 text-muted-foreground">{p.built}</p></div>
+            <div><h2 className="text-2xl font-semibold">Purpose</h2><p className="mt-3 leading-relaxed text-muted-foreground">{p.purpose}</p></div>
+            <div><h2 className="text-2xl font-semibold">What I built</h2><p className="mt-3 leading-relaxed text-muted-foreground">{p.built}</p></div>
             {p.features.length > 0 && (
               <div>
                 <h2 className="text-2xl font-semibold">Key features</h2>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {p.features.map((f) => <li key={f} className="flex gap-3 rounded-xl border border-border bg-card p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />{f}</li>)}
+                  {p.features.map((f) => <li key={f} className="panel-surface flex gap-3 rounded-2xl border border-border p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-workflow-turquoise" aria-hidden />{f}</li>)}
                 </ul>
               </div>
             )}
             {p.notes && p.notes.length > 0 && (
-              <div className="rounded-2xl border border-border bg-secondary/40 p-6">
-                <h2 className="flex items-center gap-2 text-lg font-semibold"><Info className="size-4 text-primary" aria-hidden /> Notes</h2>
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+              <div className="rounded-3xl border border-workflow-violet/20 bg-workflow-violet/5 p-6">
+                <h2 className="flex items-center gap-2 text-lg font-semibold"><Info className="size-4 text-workflow-violet" aria-hidden /> Notes</h2>
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>
               </div>
             )}
           </div>
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-primary/30 bg-card p-6 shadow-card">
+            <div className="panel-surface rounded-3xl border border-workflow-blue/25 p-6 shadow-glow">
               <h2 className="text-lg font-semibold">Need something similar?</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Tell me about your process and I'll suggest how a system like this could work for you.</p>
-              <Link to="/contact" search={{ type: p.contactProjectType }} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Tell me about your process and I'll suggest how a system like this could work for you.</p>
+              <Link to="/contact" search={{ type: p.contactProjectType }} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90">
                 Discuss a similar project <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>

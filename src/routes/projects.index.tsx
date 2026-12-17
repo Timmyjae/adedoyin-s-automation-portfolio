@@ -27,20 +27,20 @@ function Projects() {
   const list = filterProjects(projects, active, q);
   return (
     <>
-      <PageHero eyebrow="Projects" title="Systems, automations and content I've built" intro="Each project is labelled honestly as client work, a demonstration, a personal project, a learning project, practical builds or an AI sample." />
-      <Section className="pt-8 md:pt-10">
-        <div className="flex flex-col gap-5">
+      <PageHero eyebrow="Projects" title="Systems, automations and content I've built" intro="Each project is labelled honestly as client work, a demonstration, a personal project, a learning project, practical builds or an AI sample." variant="crm" />
+      <Section>
+        <div className="panel-surface flex flex-col gap-5 rounded-3xl border border-border p-5">
           <label className="relative block max-w-md">
             <span className="sr-only">Search projects</span>
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input type="search" value={q ?? ""} placeholder="Search by title, tool or feature"
               onChange={(e) => navigate({ to: ".", search: (prev) => { const n = { ...prev }; delete n.q; return e.target.value ? { ...n, q: e.target.value } : n; }, replace: true })}
-              className="w-full rounded-full border border-input bg-card py-2.5 pl-10 pr-4 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-hidden" />
+              className="w-full rounded-full border border-input bg-background/60 py-3 pl-11 pr-4 text-sm placeholder:text-muted-foreground focus:border-workflow-blue focus:outline-hidden" />
           </label>
           <div className="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter by category">
             {[undefined, ...projectCategories].map((c) => (
               <Link key={c ?? "all"} to="." search={(prev) => { const n = { ...prev }; delete n.category; return c ? { ...n, category: c } : n; }} aria-pressed={active === c}
-                className={cn("shrink-0 rounded-full border px-4 py-2 text-sm transition", active === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground")}>
+                className={cn("shrink-0 rounded-full border px-4 py-2 text-sm transition", active === c ? "border-workflow-blue/50 bg-workflow-blue/15 text-foreground" : "border-border bg-background/30 text-muted-foreground hover:text-foreground")}>
                 {c ?? "All"}
               </Link>
             ))}
@@ -50,7 +50,7 @@ function Projects() {
         {list.length ? (
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
+          <div className="mt-6 rounded-3xl border border-dashed border-border bg-card/20 p-10 text-center text-muted-foreground">
             No projects match. <Link to="." search={{}} className="text-primary">Clear filters</Link>
           </div>
         )}
