@@ -8,6 +8,7 @@ import { pageHead } from "@/data/site";
 import { contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 import { PageHero, Section, SocialLinks } from "@/components/site/Layout";
+import { ContactWorkflow } from "@/components/site/WorkflowVisual";
 
 function readSearch(s: Record<string, unknown>): { type?: string } {
   const out: { type?: string } = {};
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 const budgets = ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000+", "Not sure yet"];
-const fieldCls = "w-full rounded-xl border border-input bg-card px-4 py-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-hidden aria-[invalid=true]:border-destructive";
+const fieldCls = "w-full rounded-xl border border-input bg-background/65 px-4 py-3 text-sm transition placeholder:text-muted-foreground focus:border-workflow-blue focus:outline-hidden focus:ring-2 focus:ring-workflow-blue/10 aria-[invalid=true]:border-destructive";
 
 function Contact() {
   const { type } = Route.useSearch();
@@ -52,18 +53,18 @@ function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's Build Something That Makes Work Easier."
+      <PageHero eyebrow="Contact" title="Let's Build Something That Makes Work Easier." variant="automation"
         intro="Whether you need a better CRM, connected workflows, AI-powered automation or help organising your business operations, I'd be happy to discuss what you're trying to achieve." />
-      <Section className="pt-8 md:pt-10">
+      <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_300px]">
           {sent ? (
-            <div role="status" className="rounded-2xl border border-success/40 bg-card p-10 text-center">
+            <div role="status" className="panel-surface rounded-3xl border border-success/40 p-10 text-center">
               <CheckCircle2 className="mx-auto size-10 text-success" aria-hidden />
               <h2 className="mt-4 text-2xl font-semibold">Thanks, your message has been sent.</h2>
               <p className="mt-2 text-muted-foreground">I'll review it and get back to you.</p>
             </div>
           ) : (
-            <form noValidate onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-border bg-card/50 p-6 md:grid-cols-2 md:p-8">
+            <form noValidate onSubmit={onSubmit} className="panel-surface grid gap-5 rounded-3xl border border-border p-6 md:grid-cols-2 md:p-8">
               <Field id="name" label="Name" error={errors["name"]}><input id="name" name="name" autoComplete="name" maxLength={100} aria-invalid={!!errors["name"]} className={fieldCls} /></Field>
               <Field id="email" label="Email" error={errors["email"]}><input id="email" name="email" type="email" autoComplete="email" maxLength={255} aria-invalid={!!errors["email"]} className={fieldCls} /></Field>
               <Field id="company" label="Company" error={errors["company"]}><input id="company" name="company" autoComplete="organization" maxLength={150} aria-invalid={!!errors["company"]} className={fieldCls} /></Field>
@@ -87,12 +88,13 @@ function Contact() {
                 <input id="website" name="website" tabIndex={-1} autoComplete="off" />
               </div>
               {serverError && <p role="alert" className="text-sm text-destructive md:col-span-2">{serverError}</p>}
-              <button type="submit" disabled={mutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-60 md:col-span-2 md:justify-self-start">
+              <button type="submit" disabled={mutation.isPending} className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-glow transition hover:-translate-y-0.5 hover:opacity-90 disabled:opacity-60 md:col-span-2 md:justify-self-start">
                 {mutation.isPending && <Loader2 className="size-4 animate-spin" aria-hidden />} Send message
               </button>
             </form>
           )}
           <aside className="space-y-4">
+            <ContactWorkflow />
             <h2 className="text-lg font-semibold">Elsewhere</h2>
             <p className="text-sm text-muted-foreground">The form is the best way to reach me. You can also view my profiles:</p>
             <SocialLinks />
