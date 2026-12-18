@@ -60,7 +60,7 @@ export function SocialLinks({ className }: { className?: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-card/15">
+    <footer className="mt-10 border-t border-border bg-card/15">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[1fr_auto]">
         <div>
           <p className="font-display text-lg font-semibold">Adedoyin Juwon</p>
@@ -79,7 +79,7 @@ export function SiteFooter() {
 }
 
 export function Section({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
-  return <section id={id} className={cn("mx-auto max-w-6xl px-5 py-16 md:py-24", className)}>{children}</section>;
+  return <section id={id} className={cn("mx-auto max-w-6xl px-5 py-12 md:py-16", className)}>{children}</section>;
 }
 
 export function SectionHeading({ eyebrow, title, intro, className }: { eyebrow?: string; title: string; intro?: string; className?: string }) {

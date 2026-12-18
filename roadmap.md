@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Refine unique project illustrations, layout variety, visual depth and spacing in preview only
 - [x] Apply the Connected Systems in Motion redesign across all existing pages without changing content or backend behavior
 - [ ] Confirm labels individually: 3 Notion hubs, n8n AI Email & Lead Management (shown as Demonstration until confirmed)
 - [ ] Airtable Operations Systems stays a placeholder until screenshots/walkthroughs arrive

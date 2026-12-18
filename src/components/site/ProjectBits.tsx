@@ -26,18 +26,18 @@ export function ToolChip({ name, exploring }: { name: string; exploring?: boolea
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const thumb = project.media.thumbnail;
   const mediaLabel = project.placeholder ? "Screenshots and walkthroughs coming soon" : "Screenshots coming soon";
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-border panel-surface transition duration-300 hover:-translate-y-1 hover:border-workflow-blue/40 hover:shadow-glow">
-      <div className="p-3 pb-0">
+    <article className={cn("project-card group flex overflow-hidden border border-border panel-surface transition duration-300 hover:border-workflow-blue/40 hover:shadow-glow", featured ? "featured-project flex-col rounded-3xl md:col-span-2 lg:flex-row" : "flex-col rounded-2xl hover:-translate-y-1")}>
+      <div className={cn("p-3 pb-0", featured && "lg:flex lg:w-[55%] lg:items-center lg:p-5")}>
         {thumb ? <img src={thumb.src} alt={thumb.alt} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-2xl object-cover" />
           : <ProjectWorkflow project={project} mediaLabel={mediaLabel} />}
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className={cn("flex min-w-0 flex-1 flex-col p-6", featured && "lg:py-9 lg:pl-3 lg:pr-8")}>
         <TypeLabel type={project.type} className="self-start" />
-        <h3 className="mt-4 text-lg font-semibold leading-snug">{project.title}</h3>
+        <h3 className={cn("mt-4 font-semibold leading-snug", featured ? "text-2xl" : "text-lg")}>{project.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">{project.tools.map((t) => <ToolChip key={t} name={t} />)}</div>
         {project.features.length > 0 && (

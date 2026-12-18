@@ -48,7 +48,7 @@ function Projects() {
         </div>
         <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">{list.length} project{list.length === 1 ? "" : "s"}</p>
         {list.length ? (
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProjectCard key={p.slug} project={p} />)}</div>
+          <div className="project-gallery mt-6 grid gap-6 md:grid-cols-2">{list.map((p, i) => <ProjectCard key={p.slug} project={p} featured={i === 0 && !p.placeholder} />)}</div>
         ) : (
           <div className="mt-6 rounded-3xl border border-dashed border-border bg-card/20 p-10 text-center text-muted-foreground">
             No projects match. <Link to="." search={{}} className="text-primary">Clear filters</Link>

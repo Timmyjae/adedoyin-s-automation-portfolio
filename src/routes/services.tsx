@@ -46,8 +46,8 @@ function serviceVariant(id: string): WorkflowVariant {
 
 function ServiceBlock({ s }: { s: Service }) {
   return (
-    <article id={s.id} className="panel-surface scroll-mt-24 rounded-3xl border border-border p-6 md:p-8">
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+    <article id={s.id} className="service-feature scroll-mt-24 border-b border-border py-8 md:py-10">
+      <div className="service-split grid items-center gap-8 lg:grid-cols-[1fr_380px]">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="flex size-8 items-center justify-center rounded-lg border border-workflow-violet/30 bg-workflow-violet/10 font-display text-xs text-workflow-violet">{s.letter}</span>
@@ -70,7 +70,7 @@ function ServiceBlock({ s }: { s: Service }) {
           {s.tools && <div className="mt-5 flex flex-wrap gap-2">{s.tools.map((t) => <ToolChip key={t} name={t} exploring={s.developing ?? false} />)}</div>}
           {s.note && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{s.note}</p>}
         </div>
-        <ServiceWorkflow variant={serviceVariant(s.id)} className="self-start p-4" />
+        <ServiceWorkflow variant={serviceVariant(s.id)} className="service-visual self-center p-4 shadow-glow" />
       </div>
     </article>
   );

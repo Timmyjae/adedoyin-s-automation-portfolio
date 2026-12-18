@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils";
 
 export function MediaPlaceholder({ label = "Screenshots coming soon", video, className }: { label?: string; video?: boolean; className?: string }) {
   return (
-    <div className={cn("workflow-grid relative flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-dashed border-border bg-card/25 text-muted-foreground", className)}>
+    <div className={cn("media-blueprint relative flex aspect-video w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-border bg-card/25 text-muted-foreground", className)}>
       <div className="pointer-events-none absolute inset-0 bg-glow" aria-hidden />
+      <div className="absolute inset-5 border border-border/70" aria-hidden><span className="absolute -left-px -top-px size-5 border-l-2 border-t-2 border-workflow-blue/60" /><span className="absolute -bottom-px -right-px size-5 border-b-2 border-r-2 border-workflow-burgundy/80" /></div>
       <span className="relative flex size-12 items-center justify-center rounded-2xl border border-border bg-card/70 shadow-card">
         {video ? <Play className="size-5 text-workflow-violet" aria-hidden /> : <ImageIcon className="size-5 text-workflow-blue" aria-hidden />}
       </span>

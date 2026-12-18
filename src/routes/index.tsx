@@ -23,7 +23,7 @@ function Home() {
     <>
       <div className="relative overflow-hidden border-b border-border/70 bg-glow">
         <div className="pointer-events-none absolute inset-0 workflow-grid opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.04fr_0.96fr]">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-16 md:pb-20 md:pt-20 lg:grid-cols-[1.04fr_0.96fr]">
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-workflow-blue/25 bg-workflow-blue/5 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-workflow-blue">
               <span className="size-1.5 rounded-full bg-workflow-turquoise" aria-hidden /> Business Systems & Automation Specialist
@@ -49,16 +49,16 @@ function Home() {
       </div>
 
       <Section>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="capability-composition grid gap-x-8 sm:grid-cols-2 lg:grid-cols-6">
           {capabilities.map((c, i) => {
             const Icon = icons[i] ?? Boxes;
             return (
-              <div key={c.title} className="panel-surface group rounded-3xl border border-border p-6 transition duration-300 hover:-translate-y-1 hover:border-workflow-blue/35">
+              <div key={c.title} className={`group border-t border-border py-6 transition duration-300 hover:border-workflow-blue/50 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
                 <div className="flex items-center justify-between">
                   <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-background/50"><Icon className="size-4 text-workflow-turquoise" aria-hidden /></span>
                   <span className="font-display text-[10px] text-muted-foreground">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 text-base font-semibold leading-snug">{c.title}</h3>
+                <h3 className="mt-4 text-lg font-semibold leading-snug">{c.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
               </div>
             );
@@ -71,13 +71,14 @@ function Home() {
           <SectionHeading eyebrow="Featured work" title="Selected projects" />
           <Link to="/projects" className="text-sm font-medium text-primary transition hover:text-workflow-turquoise">View all projects →</Link>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {featured.map((p, i) => <ProjectCard key={p.slug} project={p} featured={i === 0} />)}
         </div>
       </Section>
 
+      <div className="editorial-band border-y border-border">
       <Section>
-        <div className="panel-surface grid items-center gap-10 rounded-[2rem] border border-border p-6 md:grid-cols-[2fr_3fr] md:p-10">
+        <div className="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
           <MediaPlaceholder label="Portrait coming soon" className="aspect-[4/5]" />
           <div>
             <SectionHeading eyebrow="About" title="Technology should make operations easier to manage." />
@@ -88,13 +89,14 @@ function Home() {
           </div>
         </div>
       </Section>
+      </div>
 
       <Section>
         <SectionHeading eyebrow="Process" title="How I Turn Business Problems Into Working Systems" />
-        <ol className="relative mt-10 grid gap-5 md:grid-cols-4">
+        <ol className="process-timeline relative mt-10 grid gap-5 md:grid-cols-4">
           <div className="absolute left-[12%] right-[12%] top-8 hidden h-px bg-linear-to-r from-workflow-blue via-workflow-violet to-workflow-turquoise opacity-30 md:block" aria-hidden />
           {processSteps.map((s, i) => (
-            <li key={s.title} className="panel-surface relative rounded-3xl border border-border p-6">
+            <li key={s.title} className="relative border-l border-border pb-4 pl-6 pt-2">
               <span className="flex size-8 items-center justify-center rounded-full border border-workflow-violet/30 bg-background font-display text-xs text-workflow-violet">0{i + 1}</span>
               <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
@@ -116,12 +118,12 @@ function Home() {
           <SectionHeading eyebrow="Services" title="How I can help" />
           <Link to="/services" className="text-sm font-medium text-primary transition hover:text-workflow-turquoise">All services →</Link>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 border-t border-border">
           {services.slice(0, 4).map((s) => (
-            <Link key={s.id} to="/services" hash={s.id} className="panel-surface rounded-3xl border border-border p-6 transition duration-300 hover:-translate-y-1 hover:border-workflow-violet/40">
+            <Link key={s.id} to="/services" hash={s.id} className="group grid gap-3 border-b border-border py-6 transition duration-300 hover:border-workflow-burgundy/60 sm:grid-cols-[40px_1fr_1.3fr] sm:items-center">
               <span className="font-display text-xs text-workflow-violet">{s.letter}</span>
-              <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.value}</p>
+              <h3 className="font-semibold transition group-hover:text-workflow-blue">{s.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{s.value}</p>
             </Link>
           ))}
         </div>

@@ -164,6 +164,49 @@
 @keyframes node-pulse { 0%, 100% { opacity: 0.65; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.25); } }
 @utility animate-fade-up { animation: fade-up 0.7s ease-out both; }
 
+@utility media-blueprint {
+  background-image: radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--workflow-blue) 7%, transparent), transparent 65%), repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in oklab, var(--border) 35%, transparent) 12px 13px);
+}
+
+.editorial-band {
+  background: radial-gradient(ellipse at 0% 80%, color-mix(in oklab, var(--workflow-burgundy) 12%, transparent), transparent 55%), linear-gradient(120deg, var(--card), var(--background));
+}
+.workflow-shell {
+  transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+  box-shadow: 16px 18px 0 -7px color-mix(in oklab, var(--workflow-violet) 7%, var(--background)), 16px 18px 0 -6px var(--border), var(--shadow-glow);
+}
+.workflow-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 80% 80%, color-mix(in oklab, var(--workflow-burgundy) 14%, transparent), transparent 60%);
+}
+.project-system { background-color: color-mix(in oklab, var(--card) 60%, var(--background)); }
+.featured-project { border-color: color-mix(in oklab, var(--workflow-blue) 22%, var(--border)); }
+.project-gallery > .project-card:nth-child(4n + 2) { border-top-color: color-mix(in oklab, var(--workflow-violet) 40%, var(--border)); }
+.project-gallery > .project-card:nth-child(4n + 3) { border-top-color: color-mix(in oklab, var(--workflow-turquoise) 40%, var(--border)); }
+.process-timeline::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--workflow-blue), var(--workflow-violet), var(--workflow-burgundy), transparent);
+  opacity: 0.5;
+}
+@media (min-width: 1024px) {
+  .service-feature:nth-child(even) .service-split { grid-template-columns: 380px minmax(0, 1fr); }
+  .service-feature:nth-child(even) .service-visual { grid-column: 1; grid-row: 1; transform: perspective(1000px) rotateY(4deg); }
+  .service-feature:nth-child(even) .service-split > div { grid-column: 2; }
+  .service-feature:nth-child(odd) .service-visual { transform: perspective(1000px) rotateY(-4deg); }
+}
+@media (max-width: 639px) {
+  .workflow-shell { transform: none; }
+  .project-system > div.relative { font-size: 8px; padding-inline: 12px; padding-top: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
