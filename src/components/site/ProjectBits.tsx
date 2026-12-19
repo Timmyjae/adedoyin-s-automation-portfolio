@@ -32,7 +32,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return (
     <article className={cn("project-card group flex overflow-hidden border border-border panel-surface transition duration-300 hover:border-workflow-blue/40 hover:shadow-glow", featured ? "featured-project flex-col rounded-3xl md:col-span-2 lg:flex-row" : "flex-col rounded-2xl hover:-translate-y-1")}>
       <div className={cn("p-3 pb-0", featured && "lg:flex lg:w-[55%] lg:items-center lg:p-5")}>
-        {thumb ? <img src={thumb.src} alt={thumb.alt} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-2xl object-cover" />
+        {thumb ? <img src={thumb.src} alt={thumb.alt} loading="lazy" width={1280} height={720} className={cn("aspect-video w-full rounded-2xl", thumb.preserveAppearance ? "object-contain bg-background" : "object-cover")} />
           : <ProjectWorkflow project={project} mediaLabel={mediaLabel} className="w-full" />}
       </div>
       <div className={cn("flex min-w-0 flex-1 flex-col p-6", featured && "lg:py-9 lg:pl-3 lg:pr-8")}>

@@ -1,3 +1,8 @@
+import commandCenter from "@/assets/brokerage/command-center.png.asset.json";
+import masterListings from "@/assets/brokerage/master-listings.png.asset.json";
+import agents from "@/assets/brokerage/agents.png.asset.json";
+import timeline from "@/assets/brokerage/timeline.png.asset.json";
+
 export const projectCategories = [
   "CRM & Business Systems", "monday.com", "Airtable", "Notion", "n8n & AI Automation",
   "GoHighLevel", "AI Content Creation", "Websites & Digital Experiences", "Social Media Content",
@@ -7,8 +12,8 @@ export type ProjectCategory = (typeof projectCategories)[number];
 export type ProjectType = "Client work" | "Demonstration" | "Personal project" | "Learning project" | "Practical builds" | "AI sample" | "Placeholder";
 
 export type ProjectMedia = {
-  thumbnail?: { src: string; alt: string };
-  screenshots: { src: string; alt: string }[];
+  thumbnail?: { src: string; alt: string; preserveAppearance?: boolean };
+  screenshots: { src: string; alt: string; caption?: string; width?: number; height?: number }[];
   vimeoUrl?: string;
   /** Show a "walkthrough coming soon" slot when no video is supplied yet. */
   expectsVideo?: boolean;
@@ -17,12 +22,45 @@ export type ProjectMedia = {
 export type Project = {
   slug: string; title: string; type: ProjectType; categories: ProjectCategory[]; tools: string[];
   summary: string; purpose: string; built: string; features: string[]; notes?: string[];
+  caseStudy?: { challenge: string; solution: string; architecture: { title: string; description: string }[]; automation: string; evidence: string };
   featured?: boolean; placeholder?: boolean; contactProjectType: string; media: ProjectMedia;
 };
 
 const noMedia: ProjectMedia = { screenshots: [] };
 
 export const projects: Project[] = [
+  {
+    slug: "brokerage-listing-operations-hub", title: "Brokerage Listing Operations Hub", type: "Demonstration",
+    categories: ["CRM & Business Systems", "monday.com"], tools: ["monday.com"],
+    summary: "A monday.com workspace bringing three connected operational boards together with a live Brokerage Listing Command Center dashboard.",
+    purpose: "Organize brokerage operations through three separate but connected boards presented together in one workspace, alongside a live Command Center dashboard.",
+    built: "Designed a monday.com workspace with three dedicated operational boards and a live dashboard that brings key brokerage information together. Organized listing records, agent data, transaction milestones, and management views to make day-to-day operations easier to monitor.",
+    features: ["Centralized listing management", "Clearer agent oversight", "Transaction milestone tracking", "Workload visibility", "Consolidated management reporting"],
+    notes: ["The workspace uses demonstration data. Dashboard sample figures are not verified business results.", "Specific automation recipes, triggers, actions, notifications, and outcomes have not yet been verified."],
+    contactProjectType: "CRM Implementation & Business Systems",
+    caseStudy: {
+      challenge: "Brokerage teams need a structured way to manage property listings, agent information, transaction milestones, and performance without having operational information scattered across separate tracking systems.",
+      solution: "Designed a monday.com workspace with three dedicated operational boards and a live dashboard that brings key brokerage information together. Organized listing records, agent data, transaction milestones, and management views to make day-to-day operations easier to monitor.",
+      architecture: [
+        { title: "Master Listings", description: "Centralizes property listing records, including property details, listing IDs, listing status, priority, property type, assigned agents, offer status, next actions, and closing information. Views include Active Listings, Under Contract, Upcoming Closings, High Priority, Listings With Offers, Closing Calendar, and Agent Workload View." },
+        { title: "Brokerage Agents", description: "Organizes agent records, market regions, performance status, pipeline and closed values, current workload, listing counts, and commission information." },
+        { title: "Listing Timeline", description: "Tracks transaction milestones, assigned agents, milestone status, start and end dates, timeline stages, and closing progress." },
+        { title: "Command Center dashboard", description: "The live Brokerage Listing Command Center connects all three boards and provides a consolidated operational overview. Widgets include total pipeline value, active listings, listing portfolio overview, listings under contract, offer status distribution, priority distribution, listings by status, agent performance, and a closing calendar." },
+      ],
+      automation: "Some automations are configured in the workspace, providing automation support for brokerage operations. Exact recipes have not yet been verified; no specific triggers, actions, notifications, or outcomes are claimed.",
+      evidence: "The system demonstrates centralized listing management, clearer agent oversight, transaction milestone tracking, workload visibility, and consolidated management reporting. The workspace uses demonstration data: dashboard figures are samples, not verified business results. No quantified time savings, productivity improvements, financial outcomes, or client testimonials are claimed.",
+    },
+    media: {
+      thumbnail: { src: commandCenter.url, alt: "Brokerage Listing Command Center dashboard", preserveAppearance: true },
+      screenshots: [
+        { src: commandCenter.url, alt: "Command Center Dashboard", caption: "Management dashboard showing pipeline value, active listings, listing distribution, offer status, and performance reporting. Figures shown are demonstration data.", width: 1919, height: 876 },
+        { src: masterListings.url, alt: "Master Listings Board", caption: "Property listing records with statuses, priorities, assigned agents, and property details.", width: 1919, height: 880 },
+        { src: agents.url, alt: "Brokerage Agents Board", caption: "Agent records showing workload, performance status, listings, and commission-related information.", width: 1919, height: 836 },
+        { src: timeline.url, alt: "Listing Timeline Board", caption: "Property milestones and transaction stages with assigned agents and closing timelines.", width: 1919, height: 865 },
+      ],
+    },
+  },
+
   {
     slug: "monday-crm-workflow-system", title: "monday.com CRM Workflow System", type: "Client work",
     categories: ["CRM & Business Systems", "monday.com"], tools: ["monday.com", "monday.com Automations"], featured: true,

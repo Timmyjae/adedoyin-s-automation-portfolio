@@ -5,6 +5,7 @@ import { Section } from "@/components/site/Layout";
 import { ProjectCard, ToolChip, TypeLabel } from "@/components/site/ProjectBits";
 import { MediaPlaceholder, ScreenshotGallery, VimeoEmbed } from "@/components/site/Media";
 import { ProjectWorkflow } from "@/components/site/WorkflowVisual";
+import { BrokerageCaseStudy } from "@/components/site/BrokerageCaseStudy";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -42,19 +43,19 @@ function ProjectPage() {
         <div className="pointer-events-none absolute inset-0 workflow-grid opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-12 md:pb-16 md:pt-16">
           <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"><ArrowLeft className="size-4" aria-hidden /> All projects</Link>
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1fr_380px]">
+          <div className={p.caseStudy ? "mt-8" : "mt-8 grid items-center gap-10 lg:grid-cols-[1fr_380px]"}>
             <div>
               <div className="flex flex-wrap gap-2"><TypeLabel type={p.type} />{p.categories.map((c) => <span key={c} className="rounded-full border border-border bg-card/30 px-2.5 py-1 text-xs text-muted-foreground">{c}</span>)}</div>
               <h1 className="mt-5 max-w-4xl text-3xl font-semibold leading-tight md:text-5xl">{p.title}</h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.summary}</p>
               <div className="mt-6 flex flex-wrap gap-2">{p.tools.map((t) => <ToolChip key={t} name={t} />)}</div>
             </div>
-            <ProjectWorkflow project={p} className="shadow-glow" />
+            {!p.caseStudy && <ProjectWorkflow project={p} className="shadow-glow" />}
           </div>
         </div>
       </div>
 
-      <Section>
+      {p.caseStudy ? <BrokerageCaseStudy project={p} /> : <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
           <div className="space-y-12">
             <div className="space-y-4">
@@ -89,7 +90,7 @@ function ProjectPage() {
             </div>
           </aside>
         </div>
-      </Section>
+      </Section>}
 
       {related.length > 0 && (
         <Section className="pt-0 md:pt-0">
