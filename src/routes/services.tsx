@@ -22,15 +22,15 @@ function Gallery({ items }: { items: GalleryItem[] }) {
           <>
             {g.image ? <img src={g.image} alt={g.title} loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-2xl object-cover" />
               : <MediaPlaceholder label="Media coming soon" video />}
-            <div className="mt-4 flex items-center justify-between gap-3 px-1">
+            <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-1">
               <span className="min-w-0 truncate text-sm font-medium">{g.title}</span>
               <span className="shrink-0 rounded-full border border-border bg-background/40 px-2 py-0.5 text-xs text-muted-foreground">{g.label}</span>
             </div>
           </>
         );
         return g.projectSlug ? (
-          <Link key={`${g.title}-${i}`} to="/projects/$slug" params={{ slug: g.projectSlug }} className="panel-surface block rounded-3xl border border-border p-3 pb-4 transition duration-300 hover:-translate-y-1 hover:border-workflow-violet/40">{inner}</Link>
-        ) : <div key={`${g.title}-${i}`} className="panel-surface rounded-3xl border border-border p-3 pb-4">{inner}</div>;
+          <Link key={`${g.title}-${i}`} to="/projects/$slug" params={{ slug: g.projectSlug }} className="panel-surface block min-w-0 rounded-3xl border border-border p-3 pb-4 transition duration-300 hover:-translate-y-1 hover:border-workflow-violet/40">{inner}</Link>
+        ) : <div key={`${g.title}-${i}`} className="panel-surface min-w-0 rounded-3xl border border-border p-3 pb-4">{inner}</div>;
       })}
     </div>
   );

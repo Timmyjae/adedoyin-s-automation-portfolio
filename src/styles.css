@@ -199,7 +199,7 @@
 @media (min-width: 1024px) {
   .service-feature:nth-child(even) .service-split { grid-template-columns: 380px minmax(0, 1fr); }
   .service-feature:nth-child(even) .service-visual { grid-column: 1; grid-row: 1; transform: perspective(1000px) rotateY(4deg); }
-  .service-feature:nth-child(even) .service-split > div { grid-column: 2; }
+  .service-feature:nth-child(even) .service-split > div:first-child { grid-column: 2; grid-row: 1; }
   .service-feature:nth-child(odd) .service-visual { transform: perspective(1000px) rotateY(-4deg); }
 }
 @media (max-width: 639px) {
