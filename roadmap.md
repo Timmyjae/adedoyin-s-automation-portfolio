@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Add and verify separate Brokerage Listing Operations Hub case study with four original screenshots
+- [x] Add and verify separate Brokerage Listing Operations Hub case study with four original screenshots
 - [x] Confirm Brokerage Listing Operations Hub classification with owner: Demonstration
 - [x] Refine unique project illustrations, layout variety, visual depth and spacing in preview only
 - [x] Apply the Connected Systems in Motion redesign across all existing pages without changing content or backend behavior
